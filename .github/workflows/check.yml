@@ -3,7 +3,7 @@ name: Check
 on:
   pull_request:
   push:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@v1
         with:
-          version: 12.14.0
+          version: 12.21.0
           runtime: node@24
           cache: true
           install: false
