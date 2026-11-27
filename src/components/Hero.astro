@@ -8,10 +8,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 <section
   id="home"
   aria-labelledby="hero-heading"
-  class="relative isolate flex h-full min-h-0 w-full flex-col overflow-hidden px-4 sm:px-6 lg:px-8"
+  class="relative isolate flex w-full flex-col overflow-visible px-4 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-12 lg:px-8 xl:h-full xl:min-h-0 xl:overflow-hidden xl:py-0"
 >
   <!-- Central content -->
-  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center justify-center">
+  <div
+    class="relative z-10 mx-auto flex w-full max-w-7xl flex-none items-center justify-center xl:flex-1"
+  >
     <div class="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
       <div class="enter-profile mb-6 sm:mb-8">
         <img
@@ -39,14 +41,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
       </p>
 
       <div
-        class="enter-chat mt-7 w-full rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-3 shadow-2xl shadow-black/30 backdrop-blur-xl sm:mt-10 sm:rounded-[2rem] sm:p-6"
+        class="enter-chat mt-8 w-full rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-3 shadow-2xl shadow-black/30 backdrop-blur-xl sm:mt-10 sm:rounded-[2rem] sm:p-6"
       >
         <ChatBoxForm />
       </div>
     </div>
   </div>
 
-  <!-- Floating social links -->
+  <!-- Social links -->
   <SocialLinks id="hero-social-links" />
 </section>
 

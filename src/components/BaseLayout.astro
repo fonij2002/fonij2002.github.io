@@ -45,16 +45,21 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <link rel="sitemap" href="/sitemap-index.xml">
   </head>
 
-  <body class:list={[fullViewport && "h-dvh overflow-hidden"]}>
+  <body class:list={[fullViewport && "min-[80rem]:h-dvh min-[80rem]:overflow-hidden"]}>
     <div
       class:list={[
         "relative flex min-h-dvh flex-col antialiased",
-        fullViewport && "h-full min-h-0 overflow-hidden",
+        fullViewport && "min-[80rem]:h-full min-[80rem]:min-h-0 min-[80rem]:overflow-hidden",
       ]}
     >
       <Header />
 
-      <main class:list={["relative z-10 flex-1", fullViewport && "min-h-0 overflow-hidden"]}>
+      <main
+        class:list={[
+          "relative flex-1",
+          fullViewport && "min-[80rem]:min-h-0 min-[80rem]:overflow-hidden",
+        ]}
+      >
         <slot />
       </main>
     </div>

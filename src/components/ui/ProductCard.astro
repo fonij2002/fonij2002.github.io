@@ -42,13 +42,7 @@ const isExternal = /^https?:\/\//.test(href);
       />
     ) : (
       <div class="product-placeholder" aria-hidden="true">
-        <div class="placeholder-orbit"></div>
-
-        <div class="placeholder-orbit placeholder-orbit-secondary"></div>
-
-        <div>
-          <p>No Image!</p>
-        </div>
+        <p>No Image!</p>
       </div>
     )}
   </div>
@@ -92,10 +86,7 @@ const isExternal = /^https?:\/\//.test(href);
     place-items: center;
     overflow: hidden;
     isolation: isolate;
-    background:
-      radial-gradient(ellipse at 50% 45%, rgb(217 70 239 / 14%), transparent 65%),
-      radial-gradient(ellipse at 85% 90%, rgb(34 211 238 / 10%), transparent 55%),
-      linear-gradient(135deg, #17151d, #111114 65%, #15151a);
+    background: linear-gradient(135deg, #17151d, #111114 65%, #15151a);
   }
 
   .placeholder-orbit {
