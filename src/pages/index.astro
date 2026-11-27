@@ -1,4 +1,12 @@
 ---
-import Portfolio from '../components/Portfolio.astro';
+import BaseLayout from "@/components/BaseLayout.astro";
+import Hero from "@/components/Hero.astro";
 ---
-<Portfolio locale="en" />
+
+<BaseLayout
+  title="Foroozan Iraji | Product Engineer"
+  description="Exploring the art of building in Business, in Thought, in Life."
+  fullViewport
+>
+  <Hero />
+</BaseLayout>
