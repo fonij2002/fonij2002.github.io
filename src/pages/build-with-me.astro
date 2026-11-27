@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/components/BaseLayout.astro";
+import ProjectInquiryForm from "@/components/build-with-me/ProjectInquiryForm.astro";
+---
+
+<BaseLayout
+  title="Build with Me | Foroozan Iraji"
+  description="Tell me about your project and let's build something useful and well-structured together."
+  fullViewport
+>
+  <div class="flex h-full min-h-0 flex-col px-3 py-2 sm:px-6 sm:py-3 lg:px-8">
+    <div class="mx-auto flex w-full max-w-7xl flex-1 min-h-0 items-center justify-center">
+      <section class="w-full" aria-labelledby="inquiry-heading">
+        <ProjectInquiryForm />
+      </section>
+    </div>
+  </div>
+</BaseLayout>

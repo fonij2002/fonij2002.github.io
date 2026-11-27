@@ -1,0 +1,95 @@
+---
+import BaseLayout from "@/components/BaseLayout.astro";
+import ProductCard from "@/components/ui/ProductCard.astro";
+
+interface Product {
+  title: string;
+  description: string;
+  href: string;
+  image?: string;
+  imageAlt?: string;
+  tags: string[];
+}
+
+const base = import.meta.env.BASE_URL;
+
+const productImage = (filename: string) => `${base}images/products/${filename}`;
+
+const products: Product[] = [
+  {
+    title: "Tech Dictionary",
+    description:
+      "An open-source tech dictionary that turns my personal learning notes into plain-English explanations of concepts across programming, AI, and DevOps. Built for curious learners and product builders.",
+    href: "https://fonij2002.github.io/tech-dictionary/",
+    image: productImage("tech-dictionary.png"),
+    imageAlt: "Tech Dictionary — an open-source programming and technology knowledge base",
+    tags: ["Open Source", "Programming", "AI", "DevOps"],
+  },
+  {
+    title: "Easy Starters",
+    description:
+      "A collection of opinionated, production-ready software foundations. Reusable templates for web apps, APIs, mobile applications, browser extensions, Python services, bots, and documentation sites.",
+    href: "https://fonijbuild.github.io/easy-starters/",
+    image: productImage("easy-starters.png"),
+    imageAlt: "Easy Starters — production-ready software project templates",
+    tags: ["Software Architecture", "TypeScript", "Python", "Developer Tools", "Open Source"],
+  },
+  {
+    title: "Open-Source Software Alternative Finder",
+    description:
+      "Find and compare practical open-source alternatives to proprietary software based on platform, setup, use case, and trade-offs. Built to help people choose the right tools for their workflows.",
+    href: "https://fonij2002.github.io/go-open-source/",
+    image: productImage("go-open-source.png"),
+    imageAlt: "Open-Source Software Alternative Finder — discover and compare open-source tools",
+    tags: ["Open Source", "Product Engineering", "Software Discovery"],
+  },
+  {
+    title: "Organizational Brain",
+    description:
+      "An AI-powered workflow platform that translates natural-language requests into structured operations within Odoo 19. Designed to make business workflows easier to interact with through AI.",
+    href: "https://github.com/fonij2002/organizational-brain",
+    tags: ["AI", "Odoo 19", "Django", "React Native", "Expo", "PostgreSQL"],
+  },
+];
+---
+
+<BaseLayout
+  title="Products | Foroozan Iraji"
+  description="A collection of products, experiments and projects I've built."
+>
+  <section class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 sm:py-24">
+    <header class="max-w-2xl">
+      <p class="text-sm font-medium uppercase tracking-widest text-violet-300">Things I've built</p>
+
+      <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Products</h1>
+
+      <p class="mt-6 text-base leading-8 text-neutral-400 sm:text-lg">
+        A collection of products and side projects I've built while exploring ideas and solving
+        problems.
+      </p>
+    </header>
+
+    {products.length > 0 ? (
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((product) => (
+          <ProductCard
+            title={product.title}
+            description={product.description}
+            href={product.href}
+            image={product.image}
+            imageAlt={product.imageAlt}
+            tags={product.tags}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="mt-12 rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-16 text-center">
+        <h2 class="text-xl font-medium text-white">Projects coming soon.</h2>
+
+        <p class="mt-3 text-sm text-neutral-400">
+          I'm working on some interesting things. Stay tuned.
+        </p>
+      </div>
+    )}
+  </section>
+</BaseLayout>
