@@ -146,16 +146,24 @@ import { Icon } from "astro-icon/components";
     }
 
     function hideAnswer(): void {
-      answerContainer!.dataset.open = "false";
-      answerContainer?.setAttribute("aria-hidden", "true");
-      announcement!.textContent = "";
+      if (!answerContainer || !announcement) {
+        return;
+      }
+
+      answerContainer.dataset.open = "false";
+      answerContainer.setAttribute("aria-hidden", "true");
+      announcement.textContent = "";
     }
 
     function showAnswer(answer: string): void {
-      answerElement!.textContent = answer;
-      answerContainer!.dataset.open = "true";
-      answerContainer!.setAttribute("aria-hidden", "false");
-      announcement!.textContent = answer;
+      if (!answerContainer || !answerElement || !announcement) {
+        return;
+      }
+
+      answerElement.textContent = answer;
+      answerContainer.dataset.open = "true";
+      answerContainer.setAttribute("aria-hidden", "false");
+      announcement.textContent = answer;
     }
 
     input.addEventListener("input", hideAnswer);
