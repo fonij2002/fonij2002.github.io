@@ -1,0 +1,291 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface SocialLink {
+  label: string;
+  href: string;
+  icon: string;
+}
+
+const socialLinkConfig = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Fonij2002",
+    icon: "fa6-brands:github",
+  },
+  {
+    label: "Telegram",
+    href: "https://t.me/fonij2002",
+    icon: "fa6-brands:telegram",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/fonij2002",
+    icon: "fa6-brands:instagram",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/foroozan-iraji",
+    icon: "fa6-brands:linkedin",
+  },
+  {
+    label: "Youtube",
+    href: "https://www.youtube.com/@Fonij2002",
+    icon: "fa6-brands:youtube",
+  },
+  {
+    label: "X",
+    href: "https://x.com/fonij2002",
+    icon: "fa6-brands:x-twitter",
+  },
+  {
+    label: "Medium",
+    href: "https://medium.com/@fonij2002",
+    icon: "fa6-brands:medium",
+  },
+] as const satisfies readonly SocialLink[];
+
+interface Props {
+  id?: string;
+}
+
+const { id = "social-links" } = Astro.props;
+
+const descriptions: Record<string, string> = {
+  GitHub: "Things I build",
+  Telegram: "The real me",
+  LinkedIn: "Me, almost professional",
+  Instagram: "Might post someday",
+  Youtube: "Videos someday, too",
+  X: "Just Blabbering",
+  Medium: "Technical as hell",
+};
+---
+
+<nav id={id} aria-label="Social links" class="hero-social">
+  <ul class="social-links-list">
+    {socialLinkConfig.map(({ label, href, icon }, index) => {
+      const descriptionId = `${id}-description-${index}`;
+
+      return (
+        <li class="social-link-item">
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${label} (opens in a new tab)`}
+            aria-describedby={descriptionId}
+            class="social-link"
+          >
+            <Icon name={icon} aria-hidden="true" class="social-link-icon" />
+          </a>
+
+          <span id={descriptionId} class="social-link-description">
+            {descriptions[label] ?? label}
+          </span>
+        </li>
+      );
+    })}
+  </ul>
+</nav>
+
+<style>
+  /* Mobile: three columns with descriptions */
+
+  .hero-social {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    padding-bottom: 1.5rem;
+  }
+
+  .social-links-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: 1.25rem 0.75rem;
+    max-width: 24rem;
+    margin-inline: auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-link-item {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .social-link {
+    display: flex;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 4%);
+    color: #a3a3a3;
+    backdrop-filter: blur(12px);
+    transition:
+      color 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  .social-link:hover {
+    transform: translateY(-4px);
+    border-color: rgb(255 255 255 / 25%);
+    background: rgb(255 255 255 / 10%);
+    color: white;
+  }
+
+  .social-link:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+
+  .social-link-icon {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .social-link-description {
+    max-width: 7rem;
+    color: #a3a3a3;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Desktop: floating icons around the hero */
+
+  @media (min-width: 80rem) {
+    .hero-social {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+
+    .social-links-list {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .social-link-item {
+      position: absolute;
+      display: block;
+      pointer-events: auto;
+    }
+
+    .social-link {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 1.35rem;
+    }
+
+    .social-link-icon {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+
+    .social-link-description {
+      position: absolute;
+      bottom: calc(100% + 0.75rem);
+      left: 50%;
+      width: max-content;
+      max-width: 12rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 0.75rem;
+      background: rgb(23 23 23 / 95%);
+      color: #e5e5e5;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, 4px);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+      backdrop-filter: blur(12px);
+      transition:
+        opacity 180ms ease,
+        transform 180ms ease,
+        visibility 180ms ease;
+    }
+
+    .social-link-item:hover .social-link-description,
+    .social-link-item:focus-within .social-link-description {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    /* GitHub */
+    .social-link-item:nth-child(1) {
+      top: 20%;
+      left: 23%;
+      transform: rotate(-17deg);
+    }
+
+    /* Telegram */
+    .social-link-item:nth-child(2) {
+      top: 39%;
+      right: 10%;
+      transform: rotate(14deg);
+    }
+
+    /* Instagram */
+    .social-link-item:nth-child(3) {
+      top: 54%;
+      left: 10%;
+      transform: rotate(9deg);
+    }
+
+    /* LinkedIn */
+    .social-link-item:nth-child(4) {
+      top: 22%;
+      right: 27%;
+      transform: rotate(-12deg);
+    }
+
+    /* YouTube */
+    .social-link-item:nth-child(5) {
+      bottom: 8%;
+      left: 23%;
+      transform: rotate(17deg);
+    }
+
+    /* X */
+    .social-link-item:nth-child(6) {
+      bottom: 18%;
+      right: 13%;
+      transform: rotate(-19deg);
+    }
+
+    /* Medium */
+    .social-link-item:nth-child(7) {
+      bottom: 5%;
+      right: 40%;
+      transform: rotate(-5deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .social-link,
+    .social-link-description {
+      transition: none;
+    }
+  }
+</style>

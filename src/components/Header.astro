@@ -1,0 +1,89 @@
+---
+const base = import.meta.env.BASE_URL;
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const navItems = [
+  {
+    label: "Me",
+    href: `${base}`,
+  },
+  {
+    label: "Thoughts",
+    href: `${base}thoughts/`,
+  },
+  {
+    label: "Notes",
+    href: `${base}notes/`,
+  },
+  {
+    label: "Products",
+    href: `${base}products/`,
+  },
+];
+
+const buildWithMeHref = `${base}build-with-me/`;
+---
+
+<header class="sticky top-4 z-50 bg-transparent px-4 sm:px-6 lg:px-8">
+  <div
+    class="mx-auto grid max-w-7xl grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 border-b border-white/10 py-4 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
+  >
+    <a
+      href={base}
+      aria-label="Foroozan Iraji - Home"
+      class="whitespace-nowrap text-lg font-semibold tracking-tight text-white transition-colors hover:text-neutral-300 sm:text-xl"
+    >
+      Foroozan Iraji
+    </a>
+
+    <nav
+      aria-label="Main navigation"
+      class="col-span-2 row-start-2 flex items-center justify-center gap-1 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-2"
+    >
+      {navItems.map((item) => {
+        const itemPath = new URL(item.href, Astro.url).pathname.replace(/\/+$/, "") || "/";
+        const isActive = currentPath === itemPath;
+
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? "page" : undefined}
+            class:list={[
+              "rounded-full px-3 py-2 text-xs font-medium transition-colors sm:text-sm",
+              isActive
+                ? "bg-white/10 text-white"
+                : "text-neutral-400 hover:bg-white/[0.06] hover:text-white",
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <a
+      href={buildWithMeHref}
+      class="col-start-2 row-start-1 inline-flex h-11 shrink-0 items-center justify-self-end gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-semibold text-white shadow-md shadow-black/10 backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-neutral-950 sm:col-start-3 sm:h-12 sm:px-6 sm:text-base"
+    >
+      Build with Me
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="size-4 sm:size-5"
+      >
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</header>

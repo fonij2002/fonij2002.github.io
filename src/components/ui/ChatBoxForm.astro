@@ -1,0 +1,207 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<div data-chatbox>
+  <form data-chat-form class="flex flex-col gap-4 sm:flex-row">
+    <div class="relative flex-1">
+      <Icon
+        name="lucide:search"
+        aria-hidden="true"
+        class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
+      />
+
+      <input
+        data-chat-input
+        type="text"
+        aria-label="Ask me a question"
+        autocomplete="off"
+        placeholder="Ask about my skills, background, ..."
+        class="h-14 w-full rounded-2xl border border-white/10 bg-neutral-900/80 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-neutral-500 focus:border-fuchsia-400/30"
+      >
+    </div>
+
+    <button
+      type="submit"
+      class="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-white px-6 text-sm font-semibold text-neutral-950 transition hover:scale-[1.01]"
+    >
+      Ask Me
+
+      <Icon name="lucide:arrow-right" aria-hidden="true" class="h-4 w-4" />
+    </button>
+  </form>
+
+  <div data-chat-answer-container data-open="false" aria-hidden="true" class="chat-answer">
+    <div class="min-h-0 overflow-hidden">
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/70 p-5 text-left"
+      >
+        <div class="mb-3 flex items-center gap-2 text-sm text-neutral-400">
+          <Icon name="lucide:book-open" aria-hidden="true" class="h-4 w-4" />
+
+          My Answer
+        </div>
+
+        <p data-chat-answer class="leading-7 text-neutral-200"></p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    data-chat-announcement
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    class="sr-only"
+  ></div>
+</div>
+
+<script>
+  const quickAnswers = {
+    education: "BE of Computer Engineering from Sharif University of Technology (2020-2025)",
+
+    experience:
+      "Junior Java Developer at Tosan (February 2022 - February 2025), Product Growth Intern (August 2022 - October 2025), Freelance Web Developer (October 2022 - Present)",
+
+    skills:
+      "I focus on building clean, modern web experiences with React, Tailwind CSS, component architecture, and thoughtful UI/UX decisions.",
+
+    background:
+      "I’m someone who learns by building and writing. I turn what I study (programming, business, and marketing) into practical notes and projects.",
+
+    projects:
+      "My projects usually combine frontend development, clear product thinking, and simple user-focused design systems.",
+
+    blog: "My blog is a collection of handwritten-style learning notes where I document what I’m studying, testing, and understanding over time.",
+
+    contact: "Email me at fonij2002@gmail.com or just message me in telegram by id Foroozan_Iraji",
+
+    others:
+      "Oops! I forgot to answer this question, so ask me in telegram directly by id Foroozan_Iraji",
+  } as const;
+
+  type AnswerCategory = Exclude<keyof typeof quickAnswers, "others">;
+
+  const keywordRules = [
+    {
+      category: "education",
+      keywords: ["education", "university", "degree"],
+    },
+    {
+      category: "experience",
+      keywords: ["work", "experience", "job"],
+    },
+    {
+      category: "skills",
+      keywords: ["skill", "tech stack", "frontend"],
+    },
+    {
+      category: "background",
+      keywords: ["background", "who are you", "about you"],
+    },
+    {
+      category: "projects",
+      keywords: ["project", "build", "portfolio"],
+    },
+    {
+      category: "blog",
+      keywords: ["blog", "write", "notes"],
+    },
+    {
+      category: "contact",
+      keywords: ["contact", "email", "reach"],
+    },
+  ] satisfies ReadonlyArray<{
+    category: AnswerCategory;
+    keywords: readonly string[];
+  }>;
+
+  function getAnswer(message: string): string {
+    const normalized = message.toLowerCase().trim();
+
+    if (!normalized) {
+      return "Ask me about my skills, background, projects, or how I work.";
+    }
+
+    const matchedRule = keywordRules.find(({ keywords }) =>
+      keywords.some((keyword) => normalized.includes(keyword)),
+    );
+
+    return matchedRule ? quickAnswers[matchedRule.category] : quickAnswers.others;
+  }
+
+  function initializeChatBox(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>("[data-chat-form]");
+
+    const input = root.querySelector<HTMLInputElement>("[data-chat-input]");
+
+    const answerContainer = root.querySelector<HTMLElement>("[data-chat-answer-container]");
+
+    const answerElement = root.querySelector<HTMLParagraphElement>("[data-chat-answer]");
+
+    const announcement = root.querySelector<HTMLElement>("[data-chat-announcement]");
+
+    if (!form || !input || !answerContainer || !answerElement || !announcement) {
+      return;
+    }
+
+    function hideAnswer(): void {
+      answerContainer!.dataset.open = "false";
+      answerContainer?.setAttribute("aria-hidden", "true");
+      announcement!.textContent = "";
+    }
+
+    function showAnswer(answer: string): void {
+      answerElement!.textContent = answer;
+      answerContainer!.dataset.open = "true";
+      answerContainer!.setAttribute("aria-hidden", "false");
+      announcement!.textContent = answer;
+    }
+
+    input.addEventListener("input", hideAnswer);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const question = input.value.trim();
+
+      if (!question) {
+        hideAnswer();
+        return;
+      }
+
+      showAnswer(getAnswer(question));
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-chatbox]").forEach(initializeChatBox);
+</script>
+
+<style>
+  .chat-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+
+    transition:
+      grid-template-rows 350ms ease-out,
+      opacity 350ms ease-out,
+      transform 350ms ease-out;
+  }
+
+  .chat-answer[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chat-answer {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
