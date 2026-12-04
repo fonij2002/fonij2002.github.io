@@ -18,9 +18,14 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# Vitestk
+.vitest/
+
 # Playwright
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+/software

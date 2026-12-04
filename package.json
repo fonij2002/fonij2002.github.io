@@ -1,10 +1,10 @@
 {
   "name": "fonij2002-portfolio",
-  "description": "Just another portfolio!",
+  "description": "A Simple Portfolio!",
   "version": "1.0.0",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -18,17 +18,24 @@
     "format:check": "biome format .",
     "biome:check": "biome check .",
     "biome:fix": "biome check --write .",
-    "biome:ci": "biome ci ."
+    "biome:ci": "biome ci .",
+    "test": "pnpm test:all",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:all": "pnpm test:unit && pnpm check && pnpm test:e2e"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@iconify-json/fa6-brands": "^1.2.6",
-    "@iconify-json/lucide": "^1.2.162",
+    "@iconify-json/lucide": "^1.2.163",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "astro": "7.4.13",
+    "astro": "^7.4.14",
     "astro-icon": "^1.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -37,9 +44,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
