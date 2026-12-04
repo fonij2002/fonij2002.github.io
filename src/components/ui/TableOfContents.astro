@@ -1,0 +1,86 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav aria-label="Table of contents" data-note-toc>
+  <ul class="toc-list">
+    {headings.map(({ depth, slug, text }) => (
+      <li>
+        <a
+          href={`#${encodeURIComponent(slug)}`}
+          data-heading={slug}
+          class:list={[
+            "toc-link",
+            {
+              "toc-level-3": depth === 3,
+              "toc-level-4": depth === 4,
+            },
+          ]}
+        >
+          {text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-left: 1px solid rgb(255 255 255 / 10%);
+  }
+
+  .toc-link {
+    display: block;
+    margin-left: -1px;
+    padding: 0.5rem 0.75rem;
+    border-left: 2px solid transparent;
+    color: var(--color-neutral-400);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    transition:
+      color 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .toc-level-3 {
+    padding-left: 1.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .toc-level-4 {
+    padding-left: 2.75rem;
+    font-size: 0.75rem;
+  }
+
+  .toc-link:hover {
+    color: white;
+    background: rgb(255 255 255 / 4%);
+  }
+
+  .toc-link[aria-current="location"] {
+    border-left-color: var(--color-fuchsia-400);
+    color: var(--color-fuchsia-300);
+    background: rgb(217 70 239 / 5%);
+  }
+
+  .toc-link:focus-visible {
+    outline: 2px solid var(--color-fuchsia-400);
+    outline-offset: -2px;
+    border-radius: 0.25rem;
+  }
+</style>
