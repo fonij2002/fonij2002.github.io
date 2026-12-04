@@ -16,7 +16,9 @@ const thoughts = (await getCollection("thoughts", ({ data }) => !data.draft)).so
 >
   <section class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 sm:py-24">
     <header class="max-w-2xl">
-      <p class="text-sm font-medium uppercase tracking-widest text-fuchsia-300">Personal writing</p>
+      <p class="text-sm font-medium uppercase tracking-widest text-fuchsia-300">
+        Things I've Wrote
+      </p>
 
       <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Thoughts</h1>
 
@@ -36,6 +38,7 @@ const thoughts = (await getCollection("thoughts", ({ data }) => !data.draft)).so
             date={thought.data.pubDate}
             tags={thought.data.tags}
             label="Thought"
+            accent="fuchsia"
           />
         ))}
       </div>

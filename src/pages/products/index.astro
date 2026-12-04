@@ -64,13 +64,12 @@ const products: Product[] = [
       <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Products</h1>
 
       <p class="mt-6 text-base leading-8 text-neutral-400 sm:text-lg">
-        A collection of products and side projects I've built while exploring ideas and solving
-        problems.
+        My side projects I've built while exploring ideas and solving problems.
       </p>
     </header>
 
     {products.length > 0 ? (
-      <div class="enter-product mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="enter-product mt-12 grid grid-cols-1 gap-6">
         {products.map((product) => (
           <ProductCard
             title={product.title}

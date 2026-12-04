@@ -16,9 +16,7 @@ const notes = (await getCollection("notes", ({ data }) => !data.draft)).sort(
 >
   <section class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 sm:py-24">
     <header class="max-w-2xl">
-      <p class="text-sm font-medium uppercase tracking-widest text-cyan-300">
-        Learning and documentation
-      </p>
+      <p class="text-sm font-medium uppercase tracking-widest text-cyan-300">Things I've Learned</p>
 
       <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Notes</h1>
 
@@ -38,6 +36,7 @@ const notes = (await getCollection("notes", ({ data }) => !data.draft)).sort(
             date={note.data.pubDate}
             tags={note.data.tags}
             label="Technical Note"
+            accent="cyan"
           />
         ))}
       </div>

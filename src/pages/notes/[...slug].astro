@@ -27,7 +27,9 @@ const { Content, headings } = await render(note);
 
 const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 4);
 
-const hasToc = tocHeadings.length > 0;
+const hasSources = note.data.sources.length > 0;
+
+const hasToc = tocHeadings.length > 0 || hasSources;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
@@ -50,7 +52,7 @@ const formattedDate = new Intl.DateTimeFormat("en", {
     <article class="mx-auto w-full min-w-0 max-w-3xl">
       <a
         href={`${base}notes/`}
-        class="inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
+        class="note-sticky-bar inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
       >
         <span aria-hidden="true">←</span>
         Back to Notes
@@ -81,7 +83,7 @@ const formattedDate = new Intl.DateTimeFormat("en", {
           </ul>
         )}
       </header>
-
+      
       <!-- Mobile Table of Contents -->
       {hasToc && (
         <details class="mobile-toc mt-8 rounded-2xl border border-white/10 bg-white/4 lg:hidden">
@@ -103,7 +105,7 @@ const formattedDate = new Intl.DateTimeFormat("en", {
           </summary>
 
           <div class="px-5 pb-5">
-            <TableOfContents headings={tocHeadings} />
+            <TableOfContents headings={tocHeadings} hasSources={hasSources} />
           </div>
         </details>
       )}
@@ -112,6 +114,85 @@ const formattedDate = new Intl.DateTimeFormat("en", {
       <div data-note-content class="markdown-content mt-10 min-w-0 sm:mt-12">
         <Content />
       </div>
+      {note.data.sources.length > 0 && (
+        <section
+          aria-labelledby="sources-heading"
+          class="mt-16 border-t border-white/10 pt-10 sm:mt-20 sm:pt-12"
+        >
+          <div class="mb-8">
+            <h2
+              id="sources-heading"
+              class="text-xl font-semibold tracking-tight text-white sm:text-2xl"
+            >
+              Books & References
+            </h2>
+
+            <p class="mt-2 text-sm leading-7 text-neutral-400">
+              Books and learning resources I used to learn this topic.
+            </p>
+          </div>
+
+          <ul class="grid gap-4">
+            {note.data.sources.map((source, index) => (
+              <li class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.05] sm:p-6">
+                <div class="flex items-start gap-4">
+                  <span
+                    class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-sm font-semibold text-neutral-300"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-semibold text-white">{source.title}</h3>
+
+                    <p class="mt-2 text-sm text-neutral-400">By {source.author}</p>
+
+                    {source.chapters && (
+                      <div class="mt-4">
+                        <p class="mb-2 text-xs font-medium text-neutral-400">Referenced chapters</p>
+
+                        <ul class="flex flex-wrap gap-2">
+                          {source.chapters.map((chapter) => (
+                            <li class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-neutral-400">
+                              {chapter}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {source.url && (
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-300 transition-colors hover:text-white"
+                      >
+                        View book
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          class="size-4"
+                        >
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
 
     <!-- Desktop Table of Contents -->
@@ -119,7 +200,7 @@ const formattedDate = new Intl.DateTimeFormat("en", {
       <aside class="note-sidebar hidden min-w-0 self-start lg:block">
         <p class="mb-5 text-sm font-semibold text-white">On this page</p>
 
-        <TableOfContents headings={tocHeadings} />
+        <TableOfContents headings={tocHeadings} hasSources={hasSources} />
       </aside>
     )}
   </div>
@@ -128,18 +209,82 @@ const formattedDate = new Intl.DateTimeFormat("en", {
 <style>
   .note-layout {
     --note-header-height: 8rem;
+    --note-sticky-bar-height: 3.5rem;
+
+    --note-sticky-top: calc(var(--note-header-height) + 1rem);
     --note-scroll-offset: calc(var(--note-header-height) + 1.5rem);
   }
 
+  /* Sticky reading toolbar — mobile and desktop */
+  .note-sticky-bar {
+    position: sticky;
+    top: var(--note-sticky-top);
+    z-index: 40;
+
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin-top: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding: 0.65rem 0.85rem;
+
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 0.875rem;
+
+    background: rgb(10 10 10 / 88%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Back link */
+  .note-sticky-back {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-neutral-400);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .note-sticky-back:hover {
+    color: white;
+  }
+
+  /* Separator */
+  .note-sticky-separator {
+    width: 1px;
+    height: 1.1rem;
+    flex-shrink: 0;
+    background: rgb(255 255 255 / 15%);
+  }
+
+  /* Current note title */
+  .note-sticky-title {
+    min-width: 0;
+    overflow: hidden;
+    color: white;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Table of contents */
   .note-sidebar {
     position: sticky;
-    top: var(--note-scroll-offset);
-    max-height: calc(100dvh - var(--note-scroll-offset) - 2rem);
+    top: var(--note-sticky-top);
+    max-height: calc(100dvh - var(--note-sticky-top) - 2rem);
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgb(255 255 255 / 12%) transparent;
   }
 
+  /* Anchor positioning */
   .markdown-content :global(h2[id]),
   .markdown-content :global(h3[id]),
   .markdown-content :global(h4[id]) {
@@ -162,9 +307,38 @@ const formattedDate = new Intl.DateTimeFormat("en", {
     transform: rotate(180deg);
   }
 
+  /* Desktop */
   @media (min-width: 64rem) {
     .note-layout {
       --note-header-height: 5rem;
+
+      --note-scroll-offset: calc(
+        var(--note-header-height) +
+        var(--note-sticky-bar-height) +
+        2.5rem
+      );
+    }
+
+    .note-sticky-bar {
+      position: sticky;
+      top: var(--note-sticky-top);
+      z-index: 30;
+
+      display: flex;
+      min-height: var(--note-sticky-bar-height);
+      align-items: center;
+      gap: 1rem;
+
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+      padding: 0.75rem 1rem;
+
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 1rem;
+
+      background: rgb(10 10 10 / 82%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
   }
 
@@ -187,6 +361,12 @@ const formattedDate = new Intl.DateTimeFormat("en", {
     const headings = Array.from(
       content.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id], h4[id]"),
     );
+
+    const sourcesHeading = layout.querySelector<HTMLHeadingElement>("#sources-heading");
+
+    if (sourcesHeading) {
+      headings.push(sourcesHeading);
+    }
 
     const links = Array.from(layout.querySelectorAll<HTMLAnchorElement>("[data-heading]"));
 

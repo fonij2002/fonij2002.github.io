@@ -7,9 +7,10 @@ interface Heading {
 
 interface Props {
   headings: Heading[];
+  hasSources?: boolean;
 }
 
-const { headings } = Astro.props;
+const { headings, hasSources = false } = Astro.props;
 ---
 
 <nav aria-label="Table of contents" data-note-toc>
@@ -31,6 +32,14 @@ const { headings } = Astro.props;
         </a>
       </li>
     ))}
+
+    {hasSources && (
+      <li>
+        <a href="#sources-heading" data-heading="sources-heading" class="toc-link">
+          Books & References
+        </a>
+      </li>
+    )}
   </ul>
 </nav>
 
