@@ -70,7 +70,7 @@ const products: Product[] = [
     </header>
 
     {products.length > 0 ? (
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="enter-product mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <ProductCard
             title={product.title}
@@ -93,3 +93,11 @@ const products: Product[] = [
     )}
   </section>
 </BaseLayout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .enter-product {
+      animation: element-enter 0.7s ease-out var(--enter-delay, 0s) both;
+    }
+  }
+</style>

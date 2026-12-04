@@ -172,6 +172,10 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   body::before {
     animation: none;
   }
@@ -181,6 +185,18 @@ body::after {
   body::before {
     opacity: 0.75;
     filter: blur(25px);
+  }
+}
+
+@keyframes element-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y, 24px)) scale(var(--enter-scale, 1));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 

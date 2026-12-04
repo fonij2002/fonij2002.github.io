@@ -48,29 +48,16 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     </div>
   </div>
 
-  <!-- Social links -->
   <SocialLinks id="hero-social-links" />
 </section>
 
 <style>
-  @keyframes hero-enter {
-    from {
-      opacity: 0;
-      transform: translateY(var(--enter-y, 24px)) scale(var(--enter-scale, 1));
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .enter-profile,
     .enter-heading,
     .enter-description,
     .enter-chat {
-      animation: hero-enter 0.7s ease-out var(--enter-delay, 0s) both;
+      animation: element-enter 0.7s ease-out var(--enter-delay, 0s) both;
     }
 
     .enter-profile {

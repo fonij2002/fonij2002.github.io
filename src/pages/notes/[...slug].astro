@@ -1,7 +1,8 @@
 ---
+import BaseLayout from "@/components/BaseLayout.astro";
+import TableOfContents from "@/components/ui/TableOfContents.astro";
 import type { CollectionEntry } from "astro:content";
 import { getCollection, render } from "astro:content";
-import BaseLayout from "@/components/BaseLayout.astro";
 
 interface Props {
   note: CollectionEntry<"notes">;
@@ -22,57 +23,264 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props;
 
-const { Content } = await render(note);
+const { Content, headings } = await render(note);
 
-const base = import.meta.env.BASE_URL;
+const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 4);
+
+const hasToc = tocHeadings.length > 0;
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 const formattedDate = new Intl.DateTimeFormat("en", {
   month: "long",
   day: "numeric",
   year: "numeric",
+  timeZone: "UTC",
 }).format(note.data.pubDate);
 ---
 
 <BaseLayout title={`${note.data.title} | Technical Notes`} description={note.data.description}>
-  <article class="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-    <a
-      href={`${base}notes/`}
-      class="inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
-    >
-      <span aria-hidden="true">←</span>
-      Back to Notes
-    </a>
+  <div
+    data-note-layout
+    class:list={[
+      "note-layout mx-auto grid w-full min-w-0 max-w-7xl gap-12 px-4 py-10 sm:px-6 sm:py-16 lg:px-8",
+      hasToc && "lg:grid-cols-[minmax(0,1fr)_16rem]",
+    ]}
+  >
+    <article class="mx-auto w-full min-w-0 max-w-3xl">
+      <a
+        href={`${base}notes/`}
+        class="inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
+      >
+        <span aria-hidden="true">←</span>
+        Back to Notes
+      </a>
 
-    <header class="mt-12">
-      <div class="flex flex-wrap items-center gap-3 text-sm text-neutral-500">
-        <span>Technical Note</span>
-        <span aria-hidden="true">·</span>
-        <time datetime={note.data.pubDate.toISOString()}>
-          {formattedDate}
-        </time>
-      </div>
+      <header class="mt-8 sm:mt-12">
+        <div class="flex flex-wrap items-center gap-3 text-sm text-neutral-500">
+          <time datetime={note.data.pubDate.toISOString()}>
+            {formattedDate}
+          </time>
+        </div>
 
-      <h1 class="mt-5 text-3xl leading-tight font-semibold tracking-tight text-white sm:text-5xl">
-        {note.data.title}
-      </h1>
+        <h1 class="mt-5 text-3xl leading-tight font-semibold tracking-tight text-white sm:text-5xl">
+          {note.data.title}
+        </h1>
 
-      <p class="mt-6 text-lg leading-8 text-neutral-400">
-        {note.data.description}
-      </p>
+        <p class="mt-6 text-lg leading-8 text-neutral-400">
+          {note.data.description}
+        </p>
 
-      {note.data.tags.length > 0 && (
-        <ul class="mt-6 flex flex-wrap gap-2">
-          {note.data.tags.map((tag) => (
-            <li class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-neutral-400">
-              {tag}
-            </li>
-          ))}
-        </ul>
+        {note.data.tags.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {note.data.tags.map((tag) => (
+              <li class="rounded-full border border-white/10 bg-white/4 px-3 py-1 text-xs text-neutral-400">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </header>
+
+      <!-- Mobile Table of Contents -->
+      {hasToc && (
+        <details class="mobile-toc mt-8 rounded-2xl border border-white/10 bg-white/4 lg:hidden">
+          <summary class="flex cursor-pointer items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-neutral-200">
+            On this page
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="toc-chevron size-4"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+
+          <div class="px-5 pb-5">
+            <TableOfContents headings={tocHeadings} />
+          </div>
+        </details>
       )}
-    </header>
 
-    <div class="markdown-content mt-12">
-      <Content />
-    </div>
-  </article>
+      <!-- Markdown content -->
+      <div data-note-content class="markdown-content mt-10 min-w-0 sm:mt-12">
+        <Content />
+      </div>
+    </article>
+
+    <!-- Desktop Table of Contents -->
+    {hasToc && (
+      <aside class="note-sidebar hidden min-w-0 self-start lg:block">
+        <p class="mb-5 text-sm font-semibold text-white">On this page</p>
+
+        <TableOfContents headings={tocHeadings} />
+      </aside>
+    )}
+  </div>
 </BaseLayout>
+
+<style>
+  .note-layout {
+    --note-header-height: 8rem;
+    --note-scroll-offset: calc(var(--note-header-height) + 1.5rem);
+  }
+
+  .note-sidebar {
+    position: sticky;
+    top: var(--note-scroll-offset);
+    max-height: calc(100dvh - var(--note-scroll-offset) - 2rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 12%) transparent;
+  }
+
+  .markdown-content :global(h2[id]),
+  .markdown-content :global(h3[id]),
+  .markdown-content :global(h4[id]) {
+    scroll-margin-top: var(--note-scroll-offset);
+  }
+
+  .mobile-toc summary {
+    list-style: none;
+  }
+
+  .mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-chevron {
+    transition: transform 200ms ease;
+  }
+
+  .mobile-toc[open] .toc-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (min-width: 64rem) {
+    .note-layout {
+      --note-header-height: 5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc-chevron {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function initializeTableOfContents(): void {
+    const layout = document.querySelector<HTMLElement>("[data-note-layout]");
+    const content = layout?.querySelector<HTMLElement>("[data-note-content]");
+
+    if (!layout || !content) {
+      return;
+    }
+
+    const headings = Array.from(
+      content.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id], h4[id]"),
+    );
+
+    const links = Array.from(layout.querySelectorAll<HTMLAnchorElement>("[data-heading]"));
+
+    if (!headings.length || !links.length) {
+      return;
+    }
+
+    const header = document.querySelector<HTMLElement>("[data-site-header]");
+
+    let activeId = "";
+    let framePending = false;
+    let scrollOffset = 0;
+
+    const setActiveHeading = (id: string): void => {
+      if (id === activeId) {
+        return;
+      }
+
+      activeId = id;
+
+      for (const link of links) {
+        if (link.dataset.heading === id) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+
+    const updateActiveHeading = (): void => {
+      let currentId = headings[0]?.id ?? "";
+
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > scrollOffset + 8) {
+          break;
+        }
+
+        currentId = heading.id;
+      }
+
+      const isAtBottom =
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+
+      if (isAtBottom) {
+        currentId = headings.at(-1)?.id ?? currentId;
+      }
+
+      setActiveHeading(currentId);
+    };
+
+    const scheduleUpdate = (): void => {
+      if (framePending) {
+        return;
+      }
+
+      framePending = true;
+
+      window.requestAnimationFrame(() => {
+        framePending = false;
+        updateActiveHeading();
+      });
+    };
+
+    const updateHeaderOffset = (): void => {
+      if (header) {
+        layout.style.setProperty(
+          "--note-header-height",
+          `${header.getBoundingClientRect().height}px`,
+        );
+      }
+
+      const firstHeading = headings[0];
+
+      if (firstHeading) {
+        scrollOffset = Number.parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0;
+      }
+
+      scheduleUpdate();
+    };
+
+    updateHeaderOffset();
+
+    window.addEventListener("scroll", scheduleUpdate, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateHeaderOffset);
+
+    if (header && typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(updateHeaderOffset);
+      observer.observe(header);
+    }
+  }
+
+  initializeTableOfContents();
+</script>
