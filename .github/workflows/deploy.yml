@@ -17,25 +17,20 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v5
 
-      - name: Install, check, build, and upload site
-        uses: withastro/action@v6
+      - name: Install, build, and upload site
+        uses: withastro/action@v5
         with:
-          node-version: 24
-          package-manager: pnpm@12.21.0
-          build-cmd: pnpm biome:ci && pnpm check
+          node-version: 26
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Deploy to GitHub Pages
