@@ -9,15 +9,7 @@ interface Props {
   accent?: "cyan" | "fuchsia";
 }
 
-const {
-  href,
-  title,
-  description,
-  date,
-  tags = [],
-  label,
-  accent = "fuchsia",
-} = Astro.props;
+const { href, title, description, date, tags = [], label, accent = "fuchsia" } = Astro.props;
 
 const formattedDate = new Intl.DateTimeFormat("en", {
   month: "short",

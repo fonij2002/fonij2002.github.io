@@ -1,0 +1,169 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  href: string;
+  title: string;
+  icon: string;
+  iconColor: string;
+}
+
+const { href, title, icon, iconColor } = Astro.props;
+---
+
+<a
+  href={href}
+  aria-label={`Learn ${title} with me`}
+  class="note-card"
+  style={`--icon-color: ${iconColor}`}
+>
+  <div class="note-card-preview">
+    <div class="note-card-icon" aria-hidden="true">
+      <Icon name={icon} class="size-full" />
+    </div>
+
+    <span class="note-card-cta" aria-hidden="true">
+      Learn with Me
+      <Icon name="lucide:arrow-right" class="size-4 shrink-0" />
+    </span>
+  </div>
+
+  <h2 class="note-card-title">
+    {title}
+  </h2>
+</a>
+
+<style>
+  .note-card {
+    display: flex;
+    min-width: 0;
+    min-height: 12rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 1.5rem;
+    background: rgb(255 255 255 / 3%);
+    text-align: center;
+    transition:
+      background-color 250ms ease,
+      border-color 250ms ease;
+  }
+
+  .note-card-preview {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    height: 6rem;
+    place-items: center;
+  }
+
+  .note-card-icon,
+  .note-card-cta {
+    grid-area: 1 / 1;
+    transition:
+      opacity 250ms ease,
+      transform 250ms ease;
+  }
+
+  .note-card-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    color: var(--icon-color);
+  }
+
+  .note-card-title {
+    color: var(--color-neutral-200);
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: color 250ms ease;
+  }
+
+  .note-card-cta {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.75rem;
+    border-radius: 9999px;
+    background: var(--color-cyan-300);
+    color: var(--color-neutral-950);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+
+  @media (hover: hover) {
+    .note-card:hover {
+      border-color: rgb(103 232 249 / 35%);
+      background: rgb(255 255 255 / 6%);
+    }
+
+    .note-card:hover .note-card-icon {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+
+    .note-card:hover .note-card-cta {
+      opacity: 1;
+      transform: none;
+    }
+
+    .note-card:hover .note-card-title {
+      color: var(--color-cyan-300);
+    }
+  }
+
+  .note-card:focus-visible {
+    outline: 2px solid var(--color-cyan-300);
+    outline-offset: 4px;
+  }
+
+  .note-card:focus-visible .note-card-icon {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  .note-card:focus-visible .note-card-cta {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Desktop */
+  @media (min-width: 48rem) {
+    .note-card {
+      min-height: 14rem;
+      padding: 1.5rem;
+    }
+
+    .note-card-icon {
+      width: 5rem;
+      height: 5rem;
+    }
+
+    .note-card-title {
+      font-size: 1.125rem;
+    }
+
+    .note-card-cta {
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .note-card,
+    .note-card-icon,
+    .note-card-title,
+    .note-card-cta {
+      transition: none;
+    }
+  }
+</style>

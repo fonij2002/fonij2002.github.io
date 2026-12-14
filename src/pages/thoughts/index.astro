@@ -1,13 +1,11 @@
 ---
 import BaseLayout from "@/components/BaseLayout.astro";
 import ContentCard from "@/components/ui/ContentCard.astro";
-import { getCollection } from "astro:content";
+import { getThoughts } from "@/lib/content/get-thoughts";
 
 const base = import.meta.env.BASE_URL;
 
-const thoughts = (await getCollection("thoughts", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
+const thoughts = getThoughts();
 ---
 
 <BaseLayout
@@ -17,14 +15,15 @@ const thoughts = (await getCollection("thoughts", ({ data }) => !data.draft)).so
   <section class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 sm:py-24">
     <header class="max-w-2xl">
       <p class="text-sm font-medium uppercase tracking-widest text-fuchsia-300">
-        Things I've Wrote
+        I've Wrote
       </p>
 
-      <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Thoughts</h1>
+      <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+        Thoughts
+      </h1>
 
       <p class="mt-6 text-base leading-8 text-neutral-400 sm:text-lg">
-        Ideas, observations and experiences about software, business, creativity and everything in
-        between.
+        My personal reflections on things that stick in my mind.
       </p>
     </header>
 
