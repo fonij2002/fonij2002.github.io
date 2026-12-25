@@ -14,13 +14,9 @@ const skills = getSkills();
 >
   <section class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
     <header class="max-w-2xl">
-      <p class="text-sm font-medium uppercase tracking-widest text-cyan-300">
-        I've Learned
-      </p>
+      <p class="text-sm font-medium uppercase tracking-widest text-cyan-300">I've Learned</p>
 
-      <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-        Skills
-      </h1>
+      <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Skills</h1>
 
       <p class="mt-6 text-base leading-8 text-neutral-400 sm:text-lg">
         My technical notes from learning and building software.
@@ -35,14 +31,13 @@ const skills = getSkills();
             title={skill.data.title}
             icon={skill.data.icon}
             iconColor={skill.data.iconColor}
+            learnable={skill.data.learnable}
           />
         ))}
       </div>
     ) : (
       <div class="mt-12 rounded-3xl border border-white/10 bg-white/3 px-6 py-16 text-center">
-        <h2 class="text-xl font-medium text-white">
-          Still learning and building ...
-        </h2>
+        <h2 class="text-xl font-medium text-white">Still learning and building ...</h2>
       </div>
     )}
   </section>

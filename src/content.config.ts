@@ -33,6 +33,7 @@ export const SkillTagSchema = z.enum([
   "Git",
   "SWE",
   "Fundamental",
+  "HTML",
   "CSS",
   "Tailwind",
   "React",
@@ -61,6 +62,7 @@ const skills = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(SkillTagSchema).default([]),
     draft: z.boolean().default(true),
+    learnable: z.boolean().default(true),
     sources: z.array(sourceSchema).default([]),
     icon: z.string().min(1).default("lucide:book-open"),
     iconColor: z

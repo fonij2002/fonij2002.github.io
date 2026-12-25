@@ -6,15 +6,17 @@ interface Props {
   title: string;
   icon: string;
   iconColor: string;
+  learnable?: boolean;
 }
 
-const { href, title, icon, iconColor } = Astro.props;
+const { href, title, icon, iconColor, learnable = true } = Astro.props;
+const Element = learnable ? "a" : "div";
 ---
 
-<a
-  href={href}
-  aria-label={`Learn ${title} with me`}
-  class="note-card"
+<Element
+  href={learnable ? href : undefined}
+  aria-label={learnable ? `Learn ${title} with me` : undefined}
+  class:list={["note-card", { "is-static": !learnable }]}
   style={`--icon-color: ${iconColor}`}
 >
   <div class="note-card-preview">
@@ -22,16 +24,16 @@ const { href, title, icon, iconColor } = Astro.props;
       <Icon name={icon} class="size-full" />
     </div>
 
-    <span class="note-card-cta" aria-hidden="true">
-      Learn with Me
-      <Icon name="lucide:arrow-right" class="size-4 shrink-0" />
-    </span>
+    {learnable && (
+      <span class="note-card-cta" aria-hidden="true">
+        Learn with Me
+        <Icon name="lucide:arrow-right" class="size-4 shrink-0" />
+      </span>
+    )}
   </div>
 
-  <h2 class="note-card-title">
-    {title}
-  </h2>
-</a>
+  <h2 class="note-card-title">{title}</h2>
+</Element>
 
 <style>
   .note-card {
@@ -50,6 +52,10 @@ const { href, title, icon, iconColor } = Astro.props;
     transition:
       background-color 250ms ease,
       border-color 250ms ease;
+  }
+
+  .note-card.is-static {
+    cursor: default;
   }
 
   .note-card-preview {
@@ -100,37 +106,37 @@ const { href, title, icon, iconColor } = Astro.props;
   }
 
   @media (hover: hover) {
-    .note-card:hover {
+    .note-card:not(.is-static):hover {
       border-color: rgb(103 232 249 / 35%);
       background: rgb(255 255 255 / 6%);
     }
 
-    .note-card:hover .note-card-icon {
+    .note-card:not(.is-static):hover .note-card-icon {
       opacity: 0;
       transform: scale(0.85);
     }
 
-    .note-card:hover .note-card-cta {
+    .note-card:not(.is-static):hover .note-card-cta {
       opacity: 1;
       transform: none;
     }
 
-    .note-card:hover .note-card-title {
+    .note-card:not(.is-static):hover .note-card-title {
       color: var(--color-cyan-300);
     }
   }
 
-  .note-card:focus-visible {
+  .note-card:not(.is-static):focus-visible {
     outline: 2px solid var(--color-cyan-300);
     outline-offset: 4px;
   }
 
-  .note-card:focus-visible .note-card-icon {
+  .note-card:not(.is-static):focus-visible .note-card-icon {
     opacity: 0;
     transform: scale(0.85);
   }
 
-  .note-card:focus-visible .note-card-cta {
+  .note-card:not(.is-static):focus-visible .note-card-cta {
     opacity: 1;
     transform: none;
   }
