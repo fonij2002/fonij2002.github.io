@@ -218,8 +218,8 @@ React.createElement(
 
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vanilla React!</title>
   </head>
   <body>
@@ -228,15 +228,9 @@ React.createElement(
 
     <!-- React for creating UI component -->
     <!-- UMD (Universal Module Definition) allows the CDN version of React to work in browsers without requiring a compile step -->
-    <script
-      crossorigin
-      src="https://unpkg.com/react@18/umd/react.development.js"
-    ></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <!-- ReactDOM for rendering -->
-    <script
-      crossorigin
-      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
-    ></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 
     <script src="index.js"></script>
   </body>
@@ -513,9 +507,7 @@ const IngredientsList = React.createClass({
     return React.createElement(
       "ul",
       { className: "ingredients" },
-      this.props.items.map((ingredient, i) =>
-        React.createElement("li", { key: i }, ingredient),
-      ),
+      this.props.items.map((ingredient, i) => React.createElement("li", { key: i }, ingredient)),
     );
   },
 });
@@ -526,9 +518,7 @@ class IngredientsList extends React.Component {
     return React.createElement(
       "ul",
       { className: "ingredients" },
-      this.props.items.map((ingredient, i) =>
-        React.createElement("li", { key: i }, ingredient),
-      ),
+      this.props.items.map((ingredient, i) => React.createElement("li", { key: i }, ingredient)),
     );
   }
 }
@@ -749,15 +739,52 @@ function Taco(props) {
 }
 ```
 
+- **Render props**: properties that are rendered. This can mean components that are sent as properties that are rendered when specific conditions are met, or it can mean function properties that return components that will be rendered. In the second case, when they’re functions, data can be passed as arguments and used when rendering the returned component.
+
+```jsx
+const tahoe_peaks = [
+  { name: "Freel Peak", elevation: 10891 },
+  { name: "Monument Peak", elevation: 10067 },
+  { name: "Pyramid Peak", elevation: 9983 },
+  { name: "Mt. Tallac", elevation: 9735 },
+];
+
+function List({ data = [], renderItem, renderEmpty }) {
+  return !data.length ? (
+    renderEmpty
+  ) : (
+    <ul>
+      {data.map((item, i) => (
+        <li key={i}>{renderItem(item)}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function App() {
+  return (
+    <List
+      data={tahoe_peaks}
+      renderEmpty={<p>This list is empty</p>}
+      renderItem={(item) => (
+        <>
+          {item.name} - {item.elevation.toLocaleString()}ft
+        </>
+      )}
+    />
+  );
+}
+```
+
 ### Event Handling
 
 - In HTML, it’s possible to use event attributes to call JavaScript functions. These event attributes have names starting with “on” and they take a function call as their value.
 
 ```html
 <form id="signup-form" onsubmit="validate()">
-  <input type="text" id="email" />
-  <input type="text" id="fullname" />
-  <input type="submit" />
+  <input type="text" id="email">
+  <input type="text" id="fullname">
+  <input type="submit">
 </form>
 ```
 
@@ -774,9 +801,9 @@ function Taco(props) {
   </head>
   <body>
     <form id="signup-form">
-      <input type="text" id="email" />
-      <input type="text" id="fullname" />
-      <input type="submit" />
+      <input type="text" id="email">
+      <input type="text" id="fullname">
+      <input type="submit">
     </form>
     <script>
       document
@@ -882,10 +909,7 @@ class CoffeeMachine extends Component {
         The Coffee Maker is {this.state.brewing ? "on" : "off"}.<br />
         <button onClick={this.toggleBrewing}>toggle brewing state</button>
         {/* Inline event handler binding instead of constructor binding - it will re‑run every time the component renders -> not efficient */}
-        <input
-          onChange={this.changeColor.bind(this)}
-          value={this.state.currentColor}
-        />
+        <input onChange={this.changeColor.bind(this)} value={this.state.currentColor} />
       </>
     );
   }
@@ -1227,12 +1251,8 @@ function Counter() {
   return (
     <>
       Count: {state.count}
-      <button onClick={() => dispatch({ type: "decrement", payload: 4 })}>
-        - 4
-      </button>
-      <button onClick={() => dispatch({ type: "increment", payload: 4 })}>
-        +4
-      </button>
+      <button onClick={() => dispatch({ type: "decrement", payload: 4 })}>- 4</button>
+      <button onClick={() => dispatch({ type: "increment", payload: 4 })}>+4</button>
     </>
   );
 }
@@ -1774,9 +1794,7 @@ function TextEdit(props) {
     <>
       <CountingBox ref={countingBoxRef} />
       <br />
-      <button onClick={() => handleClick(countingBoxRef.current.count)}>
-        count words
-      </button>
+      <button onClick={() => handleClick(countingBoxRef.current.count)}>count words</button>
       <br />
       current count: {wordCount}
       <br />
@@ -1797,10 +1815,7 @@ import { useState } from "react";
 export const useInput = (initialValue) => {
   const [value, setValue] = useState(initialValue);
 
-  return [
-    { value, onChange: (e) => setValue(e.target.value) },
-    () => setValue(initialValue),
-  ];
+  return [{ value, onChange: (e) => setValue(e.target.value) }, () => setValue(initialValue)];
 };
 ```
 
@@ -1821,8 +1836,7 @@ function useZipLookup(zipcode) {
 
   useDebugValue(zipcode);
 
-  const API_URL =
-    "https://api.zip-codes.com/ZipCodesAPI.svc/1.0/QuickGetZipCodeDetails/";
+  const API_URL = "https://api.zip-codes.com/ZipCodesAPI.svc/1.0/QuickGetZipCodeDetails/";
   const API_KEY = "DEMOAPIKEY";
 
   useEffect(() => {
@@ -2275,10 +2289,7 @@ export default PureComponentExample;
 ```jsx
 function ExampleComponent(props) {
   return (
-    <p>
-      Hi, {props.firstName}. This component returns the same thing when given
-      the same props.
-    </p>
+    <p>Hi, {props.firstName}. This component returns the same thing when given the same props.</p>
   );
 }
 
